@@ -1,6 +1,7 @@
 import { brl } from '@/lib/products';
 import { type dadosDoPainel, type Periodo } from '@/lib/painel';
 import { card, diaCurto, Kpi, muted, Shell } from './ui';
+import { pages } from '@/products/registry';
 
 export type DadosPainel = Awaited<ReturnType<typeof dadosDoPainel>>;
 
@@ -85,7 +86,7 @@ export default function PainelView({ d, periodo, taxa, base }: { d: DadosPainel;
                 <tbody>
                   {d.porProduto.map((x) => (
                     <tr key={x.id} className="border-t border-zinc-800">
-                      <td className="py-2.5 pr-3"><a href={`/p/${x.slug}`} className="text-zinc-50 no-underline hover:underline">{x.nome}</a>{!x.ativo && <span className={`ml-2 text-xs ${muted}`}>pausado</span>}</td>
+                      <td className="py-2.5 pr-3">{x.slug in pages ? <a href={`/p/${x.slug}`} className="text-zinc-50 no-underline hover:underline">{x.nome}</a> : x.nome}{!x.ativo && <span className={`ml-2 text-xs ${muted}`}>pausado</span>}</td>
                       <td className="py-2.5 text-right tabular-nums">{x.vendas}</td>
                       <td className="py-2.5 text-right tabular-nums">{brl(x.faturamento)}</td>
                       <td className="py-2.5 text-right tabular-nums">{x.vendas ? `${x.bump}%` : '–'}</td>
