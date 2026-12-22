@@ -1,0 +1,9 @@
+node_modules
+.next
+.env
+.env*.local
+*.p12
+*.pem
+tsconfig.tsbuildinfo
+_*.mjs
+_*.mts

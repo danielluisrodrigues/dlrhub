@@ -1,0 +1,12 @@
+node_modules
+.next
+.env*.local
+.env
+*.p12
+*.pem
+next-env.d.ts
+
+.vercel
+.env*
+!.env.example
+tsconfig.tsbuildinfo

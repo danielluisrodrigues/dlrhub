@@ -1,0 +1,15 @@
+{
+  "name": "Troca a Tela",
+  "short_name": "Troca a Tela",
+  "start_url": "/sem-tela",
+  "scope": "/sem-tela",
+  "display": "standalone",
+  "background_color": "#F4F1EA",
+  "theme_color": "#6C4CE0",
+  "icons": [
+    { "src": "/sem-tela-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/sem-tela-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/sem-tela-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/sem-tela-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
