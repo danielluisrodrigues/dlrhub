@@ -1,9 +1,17 @@
 import { NextResponse } from 'next/server';
 import { supabaseAdmin } from '@/lib/supabase/server';
 import { pixEsquecidoEmail, sendEmail } from '@/lib/email';
+import { pages } from '@/products/registry';
+import { appDoProduto } from '@/lib/fulfill';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
+
+/** Produto com landing volta pra landing. Extra (vendido só dentro do app) volta pro app. */
+function linkDoLembrete(slug: string) {
+  const utm = 'utm_source=email&utm_medium=lembrete-pix';
+  return pages[slug] ? `${site()}/p/${slug}?${utm}` : `${site()}${appDoProduto(slug)}?${utm}`;
+}
 
 const site = () => process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
 
@@ -44,7 +52,7 @@ export async function GET(req: Request) {
     const prod = p.product as unknown as { name: string; slug: string } | null;
     if (!prod) continue;
     await sendEmail(p.email, 'Ficou faltando o Pix', pixEsquecidoEmail({
-      name: p.name, product: prod.name, link: `${site()}/p/${prod.slug}?utm_source=email&utm_medium=lembrete-pix`,
+      name: p.name, product: prod.name, link: linkDoLembrete(prod.slug),
     }));
     enviados++;
   }
